@@ -1,24 +1,24 @@
---- exercises/114_packed.zig	2026-03-20 19:23:48.874150121 +0100
-+++ answers/114_packed.zig	2026-04-02 10:51:15.824831910 +0200
-@@ -41,7 +41,7 @@
+--- exercises/114_packed.zig	2026-11-29 16:50:52.516626500 +0100
++++ answers/114_packed.zig	2026-11-29 16:50:48.695546045 +0100
+@@ -44,7 +44,7 @@
  
- const PackedStruct = packed struct {
+ const PackedStruct = bitpack struct {
      a: u2,
 -    b: u?,
 +    b: u4,
  };
  
  comptime {
-@@ -50,7 +50,7 @@
+@@ -53,7 +53,7 @@
  
- const PackedUnion = packed union {
+ const PackedUnion = bitpack union {
      a: bool,
 -    b: u?,
 +    b: u1,
  };
  
  comptime {
-@@ -113,31 +113,31 @@
+@@ -116,31 +116,31 @@
  pub fn main() void {
      {
          const expected: Bits = @bitCast(@as(u4, 0b1000));

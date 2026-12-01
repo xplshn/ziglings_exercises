@@ -8,7 +8,7 @@
     //   - Version Changes
     // * build.zig:
     //   - comptime block at the top
-    .minimum_zig_version = "0.17.0-dev.607",
+    .minimum_zig_version = "0.18.0-dev.1335",
     .paths = .{
         "README.md",
     },

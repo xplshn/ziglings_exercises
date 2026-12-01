@@ -4,7 +4,7 @@ const Build = std.Build;
 const print = std.debug.print;
 
 comptime {
-    const required_zig = "0.17.0-dev.607";
+    const required_zig = "0.18.0-dev.1335";
     const current_zig = builtin.zig_version;
     const min_zig = std.SemanticVersion.parse(required_zig) catch unreachable;
     if (current_zig.order(min_zig) == .lt) {

@@ -1,6 +1,6 @@
---- exercises/115_packed2.zig	2026-03-20 19:23:48.874150121 +0100
-+++ answers/115_packed2.zig	2026-04-02 10:51:15.826831949 +0200
-@@ -13,9 +13,9 @@
+--- exercises/115_packed2.zig	2026-11-29 16:53:19.258716208 +0100
++++ answers/115_packed2.zig	2026-11-29 16:53:17.025669190 +0100
+@@ -15,9 +15,9 @@
      const s: S = .{ .a = true, .b = -1 };
      switch (s) {
          .{ .a = true, .b = -1 } => {}, // ok!
@@ -13,7 +13,7 @@
          => @compileError("We don't want to end up here!"),
      }
  }
-@@ -39,7 +39,6 @@
+@@ -41,7 +41,6 @@
          .{ .a = 3 } => {}, // ok!
          .{ .a = 2 },
          .{ .b = 1 },
@@ -21,7 +21,7 @@
          .{ .a = 0 },
          => @compileError("We don't want to end up here!"),
      }
-@@ -65,7 +64,7 @@
+@@ -67,7 +66,7 @@
      // Reminder: if the sign bit of a float is set, the number is negative!
  
      var number: Float = .{ .value = 2.34 };

@@ -1,8 +1,10 @@
 //
 // We've already learned about switch statements in exercises 030, 031 and 111.
-// They also work with packed containers:
+// They also work with bitpack containers:
 
-const S = packed struct(u2) {
+const std = @import("std");
+
+const S = bitpack struct(u2) {
     a: bool,
     b: i1,
 };
@@ -20,13 +22,13 @@ comptime {
     }
 }
 
-// As we can see, switching on packed structs is pretty straightforward.
-// When switching on packed unions however, we'll realize that a packed
+// As we can see, switching on bitpack structs is pretty straightforward.
+// When switching on bitpack unions however, we'll realize that a bitpack
 // union never keeps track of its active tag, not even in debug mode! This
-// means that packed unions compare solely by their bit pattern (again, just
+// means that bitpack unions compare solely by their bit pattern (again, just
 // like integers).
 
-const U = packed union(u2) {
+const U = bitpack union(u2) {
     a: u2,
     b: i2,
 };
@@ -45,16 +47,16 @@ comptime {
     }
 }
 
-// Since packed unions don't have the concept of an active tag, it's always legal
+// Since bitpack unions don't have the concept of an active tag, it's always legal
 // to access any of their fields. This can be useful to view the same data from
 // different perspectives seamlessly.
 //
 // Try to make the float below negative:
 
 // IEEE 754 binary16 floating-point format
-const Float = packed union(u16) {
+const Float = bitpack union(u16) {
     value: f16,
-    bits: packed struct(u16) {
+    bits: bitpack struct(u16) {
         significand: u10,
         exponent: u5,
         sign: u1,
@@ -71,8 +73,6 @@ pub fn main() void {
     }
 }
 
-// This concludes our introduction to packed containers. The next time you need
+// This concludes our introduction to bitpack containers. The next time you need
 // control over individual bits, keep them in mind as a potent alternative!
 //
-
-const std = @import("std");

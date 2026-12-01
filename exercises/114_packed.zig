@@ -7,14 +7,14 @@
 //
 // Luckily, Zig has a keyword for exactly this purpose:
 //
-//     packed
+//     bitpack
 //
 // It doesn't do anything on its own, to unlock its potential (and to get our
 // program to compile) we have to attach it either to a struct or to a union
 // declaration:
 //
-//     const Foo = packed struct { ... };
-//     const Bar = packed union { ... };
+//     const Foo = bitpack struct { ... };
+//     const Bar = bitpack union { ... };
 //
 // Now, what does this keyword even do?
 // To answer this question we first have to talk about *container layouts*.
@@ -24,7 +24,7 @@
 // compiler (though both size and field order *are* guaranteed to be the same
 // across any single compilation unit).
 //
-// Attaching the `packed` keyword to a container makes it use `packed` layout:
+// Attaching the `bitpack` keyword to a container makes it use `bitpack` layout:
 // Suddenly, all of its fields are *packed* together tightly without any padding
 // in between and their order is guaranteed to be the same as the one specified
 // in our source code. For structs, the size of the container is guaranteed to
@@ -35,11 +35,14 @@
 // If you're familiar with C, you might have already heard of structure packing
 // in a different context: arranging fields in a way that minimizes the amount
 // of alignment padding between them (or having the compiler do it for you).
-// This is *not* what Zig's `packed` keyword is for!
+// This is *not* what Zig's `bitpack` keyword is for!
 //
 // Try to make the comptime assertions below pass:
 
-const PackedStruct = packed struct {
+const std = @import("std");
+const assert = std.debug.assert;
+
+const PackedStruct = bitpack struct {
     a: u2,
     b: u?,
 };
@@ -48,7 +51,7 @@ comptime {
     assert(@bitSizeOf(PackedStruct) == 6);
 }
 
-const PackedUnion = packed union {
+const PackedUnion = bitpack union {
     a: bool,
     b: u?,
 };
@@ -59,8 +62,8 @@ comptime {
 
 // Now, how can we use this new knowledge to manipulate some bits?
 //
-// As you might have already guessed, `packed` containers are very useful for
-// representing bitflags or other tightly packed collections of bit-sized values
+// As you might have already guessed, `bitpack` containers are very useful for
+// representing bitflags or other tightly bitpacked collections of bit-sized values
 // often found in file headers and network protocols.
 //
 // Let's take a look at a real-life example:
@@ -72,7 +75,7 @@ comptime {
 /// | ------- |-------|-------|----------|------|----------|--------|------|
 /// |FieldName|Version|B.Indep|B.Checksum|C.Size|C.Checksum|Reserved|DictID|
 ///
-const FLG = packed struct(u8) {
+const FLG = bitpack struct(u8) {
     dict_id: bool,
     reserved: u1 = 0,
     content_checksum: bool,
@@ -85,25 +88,25 @@ const FLG = packed struct(u8) {
 // Wait, what's with the `(u8)` after the `struct` keyword? What do integers have
 // to do with all of this?
 // Well, this is a good opportunity to come clear about something:
-// packed structs and packed unions aren't actually structs or unions at all...
+// bitpack structs and bitpack unions aren't actually structs or unions at all...
 // They are merely integers in disguise! For all intents and purposes, their
 // fields are just convenient names for ranges of their underlying bits. To make
-// it easier to enforce size requirements for packed containers, Zig allows us
+// it easier to enforce size requirements for bitpacked containers, Zig allows us
 // to specify a *backing integer* for them, just like for enums.
 //
 // In the case of `FLG`, we want our struct to occupy exactly a single byte, so
-// we specify `u8` as the backing integer. It's safe to convert between a packed
+// we specify `u8` as the backing integer. It's safe to convert between a bitpack
 // container and its backing integer using the builtin `@bitCast`.
 // The LZ4 spec also mandates that reserved bits must always be zero, so it's
 // good practice to set `0` as a default value for `reserved`.
 //
-// The fields of a packed struct start at the least significant bit of its backing
+// The fields of a bitpack struct start at the least significant bit of its backing
 // integer and end at its most significant bit. This is the case no matter what
 // endianness our target has.
 //
 // Try to silence the complaints below:
 
-const Bits = packed struct(u4) {
+const Bits = bitpack struct(u4) {
     a: u1 = 0,
     b: u1 = 0,
     c: u1 = 0,
@@ -142,14 +145,14 @@ pub fn main() void {
     }
 }
 
-// As we can see, equality comparisons (`==` and `!=`) work for packed structs.
-// They also work for packed unions. However, since packed containers are not
+// As we can see, equality comparisons (`==` and `!=`) work for bitpack structs.
+// They also work for bitpack unions. However, since bitpack containers are not
 // naturally ordered, we can't use any other comparison operators on them.
 //
-// It's also possible to use packed containers in `switch` statements, which we
+// It's also possible to use bitpack containers in `switch` statements, which we
 // will cover in the next exercise!
 //
-// Since packed containers make very strong guarantees about their memory layout,
+// Since bitpack containers make very strong guarantees about their memory layout,
 // only a handful of types are eligible to be part of them.
 // The following types are allowed as field types:
 //
@@ -158,12 +161,9 @@ pub fn main() void {
 // - bool
 // - void
 // - enums with explicit backing integers
-// - packed unions
-// - packed structs
+// - bitpack unions
+// - bitpack structs
 //
-
-const std = @import("std");
-const assert = std.debug.assert;
 
 fn complain(my_bits: Bits, expected: Bits, src_loc: std.builtin.SourceLocation) void {
     std.debug.print(
