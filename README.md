@@ -1,69 +1,96 @@
 # Ziglings
 
-Welcome to Ziglings! This project contains a series of tiny
-broken programs (and one nasty surprise). By fixing them, you'll
-learn how to read and write [Zig](https://ziglang.org/) code.
+Welcome to Ziglings!
+This project contains a series of tiny broken programs (and one nasty surprise).
+By fixing them, you'll learn how to read and write <a href="https://ziglang.org/" target="_blank">Zig</a> code.
 
 ![Ziglings](images/ziglings_dark.jpg "Ziglings")
 
-Those broken programs need your help! (You'll also save the
-planet from evil aliens and help some friendly elephants stick
-together, which is very sweet of you.)
+Those broken programs need your help!
+(You'll also save the planet from evil aliens and help some friendly elephants stick together, which is very sweet of you.)
 
-This project was initiated by [Dave Gauer](https://ratfactor.com/) and is directly inspired
-by the brilliant and fun [rustlings](https://github.com/rust-lang/rustlings) project.
-Indirect inspiration comes from [Ruby Koans](http://rubykoans.com/) and the Little LISPer/Little
-Schemer series of books.
+This project was initiated by <a href="https://ratfactor.com/" target="_blank">Dave Gauer</a> and is directly inspired by the <a href="https://github.com/rust-lang/rustlings" target="_blank">rustlings</a> project.
+Indirect inspiration comes from <a href="http://rubykoans.com/" target="_blank">Ruby Koans</a> and the Little LISPer/Little Schemer series of books.
 
 ## Intended Audience
 
-This will probably be difficult if you've _never_ programmed
-before.  But no specific programming experience is required. And
-in particular, you are _not_ expected to have any prior
-experience with "systems programming" or a "systems" level
-language such as C.
+This will probably be difficult if you've _never_ programmed before.
+But no specific programming experience is required.
+And in particular, you are _not_ expected to have any prior experience with "systems programming" or a "systems" level language such as C.
 
-Each exercise is self-contained and self-explained. However,
-you're encouraged to also check out these Zig language resources
-for more details:
+Each exercise is self-contained and self-explained.
+However, you're encouraged to also check out these Zig language resources for more details:
 
-* https://ziglang.org/learn/
-* https://ziglang.org/documentation/master/
-* [Zig in Depth! (video series)](https://www.youtube.com/watch?v=MMtvGA1YhW4&list=PLtB7CL7EG7pCw7Xy1SQC53Gl8pI7aDg9t&pp=iAQB)
+* <a href="https://ziglang.org/learn/" target="_blank">Zig Learning</a>
+* <a href="https://ziglang.org/documentation/master/" target="_blank">Zig Documentation</a>
+* <a href="https://www.youtube.com/watch?v=MMtvGA1YhW4&list=PLtB7CL7EG7pCw7Xy1SQC53Gl8pI7aDg9t" target="_blank">Zig in Depth (video series)</a>
 
-Also, the [Zig community](https://ziglang.org/community/)
-is incredibly friendly and helpful!
+Also, the <a href="https://ziglang.org/community/" target="_blank">Zig community</a> is incredibly friendly and helpful!
 
 ## Getting Started
 
-Install a [development build](https://ziglang.org/download/) of
-the Zig compiler.  (See the "master" section of the downloads
-page.) Sometimes the latest build is not available there;
-in that case, you can download it directly from the [build directory](https://ziglang.org/download/index.json).
+There are two versions of Ziglings.
+Choose **one**:
 
-Verify the installation and build number of `zig` like so:
+* **Option 1: Stable.** This version works with the latest release of Zig (`0.17.1`).
+  We recommend this option for beginners.
+* **Option 2: Development.** This version works with the newest development build of Zig.
+  New exercises and fixes come here first.
+
+### Option 1: Stable
+
+Step 1: Download the latest Zig release from the <a href="https://ziglang.org/download/" target="_blank">download page</a> and install it.
+
+Step 2: Check the Zig version:
+
+```
+zig version
+0.17.1
+```
+
+Step 3: Download Ziglings for this Zig release:
+
+```
+git clone --branch v0.17.0 https://codeberg.org/ziglings/exercises.git ziglings
+cd ziglings
+```
+
+Git may show a message about a "detached HEAD".
+This is normal.
+You can ignore this message.
+
+### Option 2: Development
+
+Step 1: Download a Zig development build from the <a href="https://ziglang.org/download/" target="_blank">download page</a> and install it.
+The development builds are in the section "master".
+Sometimes the newest build is not on the download page.
+Then you can find it in the <a href="https://ziglang.org/download/index.json" target="_blank">build directory</a>
+
+Step 2: Check the Zig version:
 
 ```
 zig version
 0.18.0-dev.xxxx+xxxxxxxxx
 ```
 
-Clone this repository with Git:
+Step 3: Download Ziglings from the Ziglings `main` branch:
 
 ```
 git clone https://codeberg.org/ziglings/exercises.git ziglings
 cd ziglings
 ```
 
-Then run `zig build` and follow the instructions to begin!
+### Start Ziglings
+
+For both options, start Ziglings with `zig build`.
+Then follow the instructions.
 
 ```
 zig build
 ```
 
-Note: The output of Ziglings is the unaltered output from the Zig
-compiler. Part of the purpose of Ziglings is to acclimate you to
-reading these.
+Note: The output of Ziglings is the unaltered output from the Zig compiler.
+Part of the purpose of Ziglings is to acclimate you to reading these.
 
 ### Pro tip:
 Start `zig build --watch` in a second terminal; then, Zig will automatically check whether the exercise has been successfully completed every time you save!
@@ -73,24 +100,22 @@ zig build --watch
 
 ## A Note About Versions
 
-**Hint:** To check out Ziglings for a stable release of Zig, you can use
-the appropriate tag.
+Zig changes very often.
+For this reason, the Ziglings `main` branch always follows the newest **development** build of Zig.
+The Ziglings `main` branch needs Zig "0.18.0-dev".
+The build number must be the same or higher than the number in Option 2, Step 2.
 
-The Zig language is under very active development. In order to be
-current, Ziglings tracks **development** builds of the Zig
-compiler rather than versioned **release** builds. The last
-stable release was `0.17.1`, but Ziglings needs a dev build with
-pre-release version "0.18.0-dev" and a build number at least as high
-as that shown in the example version check above.
+For every stable **release** of Zig, Ziglings has a tag.
+A tag is a fixed version of Ziglings.
+A tag does not get new exercises or bug fixes.
+New exercises and bug fixes only go into the Ziglings `main` branch.
 
 **Hint**: You can find a summary of breaking changes at the end of this README.
 
-It is likely that you'll download a build which is _greater_ than
-the minimum.
+It is likely that you'll download a build which is _greater_ than the minimum.
 
-Once you have a build of the Zig compiler that works with
-Ziglings, they'll continue to work together. But keep in mind
-that if you update one, you may need to also update the other.
+Once you have a build of the Zig compiler that works with Ziglings, they'll continue to work together.
+But keep in mind that if you update one, you may need to also update the other.
 
 ## Advanced Usage
 
@@ -112,8 +137,7 @@ Or let Ziglings pick an exercise for you:
 zig build -Drandom
 ```
 
-Or skip the build system entirely and interact directly with the
-compiler if you're into that sort of thing:
+Or skip the build system entirely and interact directly with the compiler if you're into that sort of thing:
 
 ```
 zig run exercises/001_hello.zig
@@ -134,20 +158,15 @@ zig build -Dreset
 
 The primary goal for Ziglings is to cover the core Zig language.
 
-It would be nice to cover the Standard Library as well, but this
-is currently challenging because the stdlib is evolving even
-faster than the core language (and that's saying something!).
-Not only would stdlib coverage change very rapidly, some
-exercises might even cease to be relevant entirely.
+It would be nice to cover the Standard Library as well, but this is currently challenging because the stdlib is evolving even faster than the core language (and that's saying something!).
+Not only would stdlib coverage change very rapidly, some exercises might even cease to be relevant entirely.
 
-Having said that, there are some stdlib features that are
-probably here to stay or are so important to understand that they
-are worth the extra effort to keep current.
+Having said that, there are some stdlib features that are probably here to stay or are so important to understand that they are worth the extra effort to keep current.
 
-Conspicuously absent from Ziglings are a lot of string
-manipulation exercises. This is because Zig itself largely avoids
-dealing with strings. Hopefully there will be an obvious way to
-address this in the future. The Ziglings crew loves strings!
+Conspicuously absent from Ziglings are a lot of string manipulation exercises.
+This is because Zig itself largely avoids dealing with strings.
+Hopefully there will be an obvious way to address this in the future.
+The Ziglings crew loves strings!
 
 Zig Core Language
 
@@ -199,9 +218,10 @@ Zig Standard Library
 
 ### Breaking Changes
 
-* 2026-12-06 zig 0.18.0-dev.1452 - new floating-point formatting/parsing algorithm, see[#37793](https://codeberg.org/ziglang/zig/pulls/37793)
-* 2026-11-29 zig 0.18.0-dev.1335 - packed keyword was renamed to bitpack, see[#30875](https://codeberg.org/ziglang/zig/pulls/30875) 
-* 2026-05-31 zig 0.17.0-dev.607 - zig build: separate the maker process from the configurer process, see[#35428](https://codeberg.org/ziglang/zig/pulls/35428) 
+* 2026-12-10 zig 0.18.0-dev.1708 - changes in build system, see [#37435](https://codeberg.org/ziglang/zig/pulls/37435)
+* 2026-12-06 zig 0.18.0-dev.1452 - new floating-point formatting/parsing algorithm, see [#37793](https://codeberg.org/ziglang/zig/pulls/37793)
+* 2026-11-29 zig 0.18.0-dev.1335 - packed keyword was renamed to bitpack, see [#30875](https://codeberg.org/ziglang/zig/pulls/30875) 
+* 2026-05-31 zig 0.17.0-dev.607 - zig build: separate the maker process from the configurer process, see [#35428](https://codeberg.org/ziglang/zig/pulls/35428) 
 * 2026-03-20 zig 0.16.0-dev.2915 - `GeneralPurposeAllocator` was changed to `DebugAllocator`
 * 2026-02-04 zig 0.16.0-dev.2471 - added process.Child.Cwd, see [#31090](https://codeberg.org/ziglang/zig/pulls/31090)
 * 2026-01-09 zig 0.16.0-dev.2075 - move randomness API to `std.Io`, see [#30709](https://codeberg.org/ziglang/zig/pulls/30709)
@@ -250,14 +270,13 @@ Zig Standard Library
 
 ## Contributing
 
-Contributions are very welcome! I'm writing this to teach myself
-and to create the learning resource I wished for. There will be
-tons of room for improvement:
+Contributions are very welcome!
+I'm writing this to teach myself and to create the learning resource I wished for.
+There will be tons of room for improvement:
 
 * Wording of explanations
 * Idiomatic usage of Zig
 * Additional exercises
 
-Please see [CONTRIBUTING](https://codeberg.org/ziglings/exercises/src/branch/main/CONTRIBUTING.md)
-in this repo for the full details.
+Please see [CONTRIBUTING](https://codeberg.org/ziglings/exercises/src/branch/main/CONTRIBUTING.md) in this repo for the full details.
 

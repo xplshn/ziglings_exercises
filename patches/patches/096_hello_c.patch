@@ -1,6 +1,15 @@
---- exercises/096_hello_c.zig	2025-08-15 15:17:57.839348063 +0200
-+++ answers/096_hello_c.zig	2026-04-03 13:09:26.195163128 +0200
-@@ -54,7 +54,7 @@
+--- exercises/096_hello_c.zig	2026-11-09 20:22:40.457151426 +0100
++++ answers/096_hello_c.zig	2026-11-09 20:23:00.910224117 +0100
+@@ -40,7 +40,7 @@
+ const std = @import("std");
+ 
+ // and here the new import for C
+-const c = ???;
++const c = @import("std").c;
+ 
+ pub fn main() void {
+ 
+@@ -51,7 +51,7 @@
      //
      // In this exercise we use 'write' to output 17 chars,
      // but something is still missing...

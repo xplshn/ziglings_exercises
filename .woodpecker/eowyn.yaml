@@ -8,3 +8,23 @@ steps:
       event: [pull_request, cron]
       branch: main
       cron: daily*
+
+  - name: mail-on-failure
+    image: curlimages/curl
+    environment:
+      MAIL_HOST:
+        from_secret: mail_host
+      MAIL_TO:
+        from_secret: mail_to
+    commands:
+      - |
+        printf 'Date: %s\r\nMessage-ID: <%s.%s@datexp.net>\r\nFrom: %s\r\nTo: %s\r\nSubject: Woodpecker: %s #%s failed\r\n\r\nRepo: %s\r\nCommit: %s\r\nPipeline: %s\r\n' \
+          "$(date -R)" "$${CI_PIPELINE_NUMBER}" "$${CI_COMMIT_SHA}" \
+          "$${MAIL_TO}" "$${MAIL_TO}" "$${CI_REPO}" "$${CI_PIPELINE_NUMBER}" \
+          "$${CI_REPO}" "$${CI_COMMIT_SHA}" "$${CI_PIPELINE_URL}" > mail.txt
+      - curl -sS --url "smtp://$${MAIL_HOST}:25" --mail-from "$${MAIL_TO}" --mail-rcpt "$${MAIL_TO}" -T mail.txt
+    when:
+      event: [pull_request, cron]
+      branch: main
+      cron: daily*
+      status: [failure]

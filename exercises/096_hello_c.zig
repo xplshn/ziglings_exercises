@@ -12,18 +12,17 @@
 // So it is not surprising that calling C functions and vice versa
 // is extremely "smooth".
 //
-// To call C functions in Zig, you only need to specify the library
-// that contains said function. For this purpose there is a built-in
-// function corresponding to the well-known @import():
+// To call C functions in Zig, you need to create declarations for
+// those functions in zig itself. Luckily, there is a tool that
+// automatically translates c headers into zig:
 //
-//                           @cImport()
+//               zig translate-c -lc some_header.h
 //
-// All required libraries can now be included in the usual Zig notation:
+// For most of the standard c library, their declarations
+// are already included in std.c. Import it into your file in the same
+// way we've been doing thus far:
 //
-//                    const c = @cImport({
-//                        @cInclude("stdio.h");
-//                        @cInclude("...");
-//                    });
+//               const c = @import("std").c;
 //
 // Now a function can be called via the (in this example) constant 'c':
 //
@@ -41,9 +40,7 @@
 const std = @import("std");
 
 // and here the new import for C
-const c = @cImport({
-    @cInclude("unistd.h");
-});
+const c = ???;
 
 pub fn main() void {
 

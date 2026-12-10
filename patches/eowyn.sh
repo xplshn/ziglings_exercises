@@ -29,7 +29,7 @@ fi
 
 # Which version we have?
 echo "Zig version" $(zig version)
-echo "Eowyn version 25.1.9, let's try our magic power."
+echo "Eowyn version 26.12.7, let's try our magic power."
 echo ""
 
 # Remove progress file
@@ -37,6 +37,7 @@ delete_progress
 
 # Create directory of healing if it doesn't already exist.
 mkdir -p patches/healed
+mkdir -p patches/healed/c
 
 # Cycle through all the little broken Zig applications.
 for broken in exercises/*.zig
@@ -50,16 +51,22 @@ do
         # Apply the bandages to the wounds, grow new limbs, let
         # new life spring into the broken bodies of the fallen.
         echo Healing "$true_name"...
-		cp "$broken" "patches/healed/$true_name.zig"
-		patch -i "$patch_name" "patches/healed/$true_name.zig"
+        cp "$broken" "patches/healed/$true_name.zig"
+        patch -i "$patch_name" "patches/healed/$true_name.zig"
 
     else
         echo Cannot heal "$true_name". No patch found.
     fi
 done
 
+echo "Looking for the right Zig version..."
+zig build -l > /dev/null
+
 echo "Looking for non-conforming code formatting..."
 zig fmt --check patches/healed
+
+# For now, just copy the c files over (no patching)
+cp exercises/c/*.c patches/healed/c/
 
 # Test the healed exercises. May the compiler have mercy upon us.
 zig build -Dhealed

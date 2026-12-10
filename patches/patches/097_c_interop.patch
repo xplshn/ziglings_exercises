@@ -1,0 +1,37 @@
+--- exercises/097_c_interop.zig	2026-11-09 20:28:10.282956422 +0100
++++ answers/097_c_interop.zig	2026-11-09 20:26:50.842519074 +0100
+@@ -35,14 +35,14 @@
+ 
+ // This struct conforms to the c abi!
+ // No funny business from the Zig compiler here, please.
+-const Pair = ??? struct { a: c_int, b: c_int };
++const Pair = extern struct { a: c_int, b: c_int };
+ 
+ // This function is exported to be accessible to the outside world!
+ // The callconv keyword tells Zig that we would like to use c's
+ // calling convention.
+ // Therefore, we will be able to call it from c without worry.
+ // Note that the return type is "c_int", which represents "int" in c.
+-??? fn just_sub(pair: Pair) callconv(.c) c_int {
++export fn just_sub(pair: Pair) callconv(.c) c_int {
+     return pair.a - pair.b;
+ }
+ 
+@@ -54,7 +54,7 @@
+ // `extern "c"` would point to "libc.so".
+ // `extern "097_utils"` points to lib097_utils.a (or .so for dynamic libraries).
+ // More on https://ziglang.org/documentation/master/#Functions
+-?????? ??????????? fn add_then_sub(pair: Pair, third: c_int) callconv(???) c_int;
++extern "097_utils" fn add_then_sub(pair: Pair, third: c_int) callconv(.c) c_int;
+ 
+ pub fn main() !void {
+     const a = 50;
+@@ -62,7 +62,7 @@
+     const c = 21;
+ 
+     // We want to call our c-defined function here!
+-    const result = ???(.{ .a = a, .b = b }, c);
++    const result = add_then_sub(.{ .a = a, .b = b }, c);
+ 
+     print("{} + {} - {} = {}\n", .{ a, b, c, result });
+ }
